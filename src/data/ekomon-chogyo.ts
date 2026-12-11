@@ -149,7 +149,7 @@ export const ekomonChogyo: Sutra = {
         {
           id: "ec15",
           text: "大慈悲に依り",
-          reading: "だいじひによ り",
+          reading: "だいじひにより",
           translation: "大いなる慈悲のおかげで、",
           commentary: "「大慈悲（だいじひ）」は仏・菩薩の大いなる慈しみと憐れみ。",
         },

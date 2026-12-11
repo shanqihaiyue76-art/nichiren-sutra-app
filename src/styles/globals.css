@@ -260,13 +260,6 @@ a,
   font-size: 1.35rem;
   letter-spacing: 0.08em;
 }
-.line-reading {
-  display: block;
-  font-size: 0.72rem;
-  margin-top: 0.35rem;
-  opacity: 0.6;
-  letter-spacing: 0.05em;
-}
 .line-active {
   color: var(--text);
   transform: scale(1.04);
@@ -1426,12 +1419,41 @@ a,
 }
 
 /* 句（全角スペース区切り）単位で折り返す。句の間隔は元の全角スペース相当 */
-.line .phrase {
-  display: inline-block;
-  margin: 0 0.5em;
+/* ---------- 読み（句ごとに、その句の真上に乗せる。RubyText） ----------
+   句を1つの箱（上＝読み・下＝本文）にし、折り返しは句の切れ目で起きる。
+   2段目に回った句は、読みごと2段目へ移る。箱の下に余白を取り、
+   「読みと自分の句」の間より「上の段の本文と次の段の読み」の間を広くする。 */
+.ruby-unit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  margin: 0 0.4em 0.5em;
+  vertical-align: bottom;
 }
-.line-reading .phrase {
-  margin: 0 0.35em;
+.ruby-yomi {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  text-shadow: none;
+}
+.ruby-kanji {
+  display: block;
+  line-height: 1.3;
+}
+/* 読みと句の数が合わない行：行全体の読みを本文の上にまとめる */
+.ruby-yomi-whole {
+  margin: 0 0.4em 0.2rem;
+}
+.line-active .ruby-yomi {
+  color: var(--text);
+  opacity: 0.9;
+}
+.mem-text .ruby-yomi {
+  color: var(--text-dim);
+  opacity: 1;
 }
 
 /* 度牒交付式の枠（ホームの一番上） */

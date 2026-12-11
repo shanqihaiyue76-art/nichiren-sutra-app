@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Track, TimedLine } from "@/lib/track";
+import RubyText from "./RubyText";
 
 interface Props {
   track: Track;
@@ -15,20 +16,6 @@ interface Props {
   onSelectLine: (line: TimedLine) => void;
   /** 行ダブルタップ：その行から再生（start未計測なら無視） */
   onSeekLine?: (flatIndex: number) => void;
-}
-
-/**
- * 句（全角スペース区切り）ごとに span で包む。句の途中で改行されないようにし、
- * 折り返しは句の切れ目で起きるようにする（例:「無／量百千万」を防ぐ）。
- */
-function phrases(s: string): React.ReactNode {
-  const parts = s.split(/[　 ]+/).filter(Boolean);
-  if (parts.length <= 1) return s;
-  return parts.map((p, i) => (
-    <span key={i} className="phrase">
-      {p}
-    </span>
-  ));
 }
 
 export default function LyricsView({
@@ -84,10 +71,11 @@ export default function LyricsView({
                   onClick={() => onSelectLine(line)}
                   onDoubleClick={() => onSeekLine?.(line.flatIndex)}
                 >
-                  <span className="line-text">{phrases(line.text)}</span>
-                  {line.reading && (
-                    <span className="line-reading">{phrases(line.reading)}</span>
-                  )}
+                  {/* 読みは句ごとに、その句の真上に出す（RubyText）。
+                      折り返しは句の切れ目で起きる（例:「無／量百千万」を防ぐ）。 */}
+                  <span className="line-text">
+                    <RubyText text={line.text} reading={line.reading} />
+                  </span>
                   {cue && <span className="line-cue">{cue}</span>}
                   {isLoop && <span className="line-loop-mark">この行をくり返し中</span>}
                 </button>

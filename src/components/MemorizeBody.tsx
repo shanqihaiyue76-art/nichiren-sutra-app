@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Sutra } from "@/data/types";
 import { flattenLines, isLearnable } from "@/data/types";
 import { learnedCount, useSutraProgress } from "@/lib/learningStore";
+import RubyText from "./RubyText";
 
 /**
  * 暗記モード（記憶系）。
@@ -117,16 +118,15 @@ export default function MemorizeBody({ sutra }: { sutra: Sutra }) {
                     onClick={() => peek(line.id)}
                     aria-label="タップして確認"
                   >
-                    <span className={`mem-text ${textBlurred ? "mem-blur" : ""}`}>
-                      {line.text}
+                    {/* 読みは句ごとに、その句の真上に出す（RubyText） */}
+                    <span className="mem-text">
+                      <RubyText
+                        text={line.text}
+                        reading={line.reading}
+                        textClassName={textBlurred ? "mem-blur" : ""}
+                        readingClassName={`mem-reading ${readingBlurred ? "mem-blur" : ""}`}
+                      />
                     </span>
-                    {line.reading && (
-                      <span
-                        className={`mem-reading ${readingBlurred ? "mem-blur" : ""}`}
-                      >
-                        {line.reading}
-                      </span>
-                    )}
                     <span className="mem-translation">{line.translation}</span>
                   </button>
                   <button
